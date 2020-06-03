@@ -1,3 +1,4 @@
+
 # Architecture
 
 ## Register set
@@ -79,14 +80,14 @@ Attempting to read or write a register when not allowed will generated an Illega
 |`cr14`|Y|Y|N|N|
 |`cr15`|Y|Y|N|N|
 
-*(1)* Write is allowed, anything other than the condition flags will be ignored.
+*(1)* Write is allowed, but anything other than the condition flags will be ignored.
 
 ### Registers and context switching
 
-Creation of a complex OS, and multithreaded programs, or simply coroutines, the entire register set can be saved/loaded with dedicated instructions (see `ctxswitch`/`fullctxswitch`).
-What registers can be saved/loaded depend on if the CPU is in user or supervisor mode.
-For this, you can think of a context simply as context (user mode context), or a full context.
-A context consists of the integer registers (`r0`...`r15`) and floating point registers (`f0`...`f15`).<br>
+To allow creation of a complex OS, multithreaded programs, or simply coroutines, the entire register set can be saved/loaded with dedicated instructions (see `ctxswitch`/`fullctxswitch`).
+What registers can be saved/loaded depends on if the CPU is in user or supervisor mode.
+For this, you can think of a context simply as a user mode context or a full context.
+A user mode context consists of the integer registers (`r0`...`r15`) and floating point registers (`f0`...`f15`).<br>
 A full context consists of the integer registers (`r0`...`r15`), floating point registers (`f0`...`f15`), **and** the `cr0`...`cr7` control registers.
 
 The `cr8`...`cr15` control registers are not included in the saving/loading of a context.
@@ -98,8 +99,8 @@ Some address ranges are reserved for special purposes, as follow:
 
 |Address| Size| Purpose|
 |:---:|:---:|:---|
-| `0x0` | 4 bytes | Reset handler address. When booting, this contains the address to jump to.|
-| `0x4` | 128 bytes<br>(4*32) | IRQ vector table. This is an array of 32 words, where each entry is the address to jump to when the respective IRQ pin is set.|
+| `0x0`  | 4 bytes | Reset handler address. When booting, this contains the address to jump to.|
+| `0x4`  | 128 bytes<br>(4*32) | IRQ vector table. This is an array of 32 words, where each entry is the address to jump to when the respective IRQ pin is set.|
 | `0x84` | 224 bytes| Full context to load when an interrupt/exception is raised.|
 
 To better understand this, a very simple boot file would look like this:
