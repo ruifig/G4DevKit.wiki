@@ -3,9 +3,9 @@
 
 ## Register set
 
-Instruction set is mostly orthogonal, which means that for example an instruction that takes an integer register(s), can accept any integer register.
+The instruction set is mostly orthogonal, and as such the hardware doesn't impose many rules on how registers are used.
 
-Despite the fact the hardware itself doesn't impose that many rules on the register, in practice, when developing any piece of non-trivial code, it's necessary to agree to set of rules on how registers can be used. This allows, for example, to reuse code from other people. See [ABI](https://en.wikipedia.org/wiki/Application_binary_interface).
+**NOTE** : Despite this, in practice, when developing any piece of non-trivial code, it's necessary to agree to set of rules on how registers can be used. This allows, for example, to reuse code from other people. See [ABI](https://en.wikipedia.org/wiki/Application_binary_interface).
 
 **Integer registers**
 
@@ -31,7 +31,7 @@ Control registers are mostly for advanced features, such as controlling user/sup
 | --- | --- |
 | `cr0`/`flags` | Flags register |
 | `cr1`/`criqmsk` | IRQ masking register |
-| `cr2`/`crtsk` | Current task (aka: context) address.<br>When an interrupt happens, the full interrupted context is saved to memory address `[crtsk]`. This allows the interrupt handler to resume the interrupted context|
+| `cr2`/`crtsk` | Current task (aka: context) physical address.<br>When an interrupt happens, the full interrupted context is saved to memory address `[crtsk]`. This allows the interrupt handler to resume the interrupted context|
 | `cr3` ... `cr7` | General purpose at the moment.<br> The OS can use these for whatever it wants.<br>**WARNING**: Some of these might be used by the architecture in the future.
 | | |
 | `cr8`/`crirqs` | IRQ pins. A bit set to 1 means that device needs servicing.
